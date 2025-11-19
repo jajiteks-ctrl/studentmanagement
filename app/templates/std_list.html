@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f0ff, #f9fbff);
+            color: #333;
+            text-align: center;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+        h1 {
+            color: #2a5d9f;
+            margin-bottom: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 85%;
+            margin: 0 auto 40px auto;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2a5d9f;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #f3f8ff;
+        }
+
+        td a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        button {
+            background-color: #2a5d9f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #1e4580;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .add-btn {
+            background-color: #28a745;
+            padding: 10px 18px;
+            margin-bottom: 20px;
+        }
+
+        .add-btn:hover {
+            background-color: #218838;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            table {
+                width: 95%;
+                font-size: 0.9rem;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Student List</h1>
+
+    <div class="button-container">
+        <button class="add-btn"><a href="{% url 'add_student' %}">Add Student</a></button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>View</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for std in students %}
+            <tr>
+                <td>{{ std.id }}</td>
+                <td>{{ std.name }}</td>
+                <td>{{ std.age }}</td>
+                <td>{{ std.Email }}</td>
+                <td>{{ std.course }}</td>
+                <td><button><a href="{% url 'get_student' std.id %}" target="_blank">View</a></button></td>
+                <td><button><a href="{% url 'edit_student' std.id %}">Edit</a></button></td>
+                <td><button style="background-color:#dc3545;"><a href="{% url 'delete' std.id %}">Delete</a></button></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

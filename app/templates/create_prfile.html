@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Profile</title>
+</head>
+<body>
+    <h1>Create User and Profile</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <h2>User Details</h2>
+        {{ user_form }}
+        
+        <h2>Profile Details</h2>
+        {{ profile_form }}
+
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

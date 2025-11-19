@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Student Information</title>
+    <style>
+        /* Reset and font setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:Georgia, 'Times New Roman', Times, serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f0ff, #f8faff);
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        h1 {
+            color: #2a5d9f;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        h3 {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .info {
+            margin: 20px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #2a5d9f;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: #1e4580;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Make buttons look better on mobile */
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            button {
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Hello {{ students.name }}</h1>
+
+        <div class="info">
+            <h3>ID: {{ students.id }}</h3>
+            <h3>Name: {{ students.name }}</h3>
+            <h3>Age: {{ students.age }}</h3>
+            <h3>Email: {{ students.Email }}</h3>
+            <h3>Course: {{ students.course }}</h3>
+        </div>
+
+        <div class="buttons">
+            <button><a href="{% url 'std_list' %}">Back</a></button>
+            <button><a href="{% url 'edit_student' students.id %}">Edit</a></button>
+        </div>
+    </div>
+</body>
+
+</html>

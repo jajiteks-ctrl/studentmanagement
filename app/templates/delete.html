@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Student Confirmation</title>
+
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .card {
+            background: #fff;
+            padding: 2.5rem 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            color: #2a5d9f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* Yes Delete button */
+        button[type='submit'] {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        button[type='submit']:hover {
+            background-color: #b02a37;
+            transform: translateY(-1px);
+        }
+
+        /* Cancel button */
+        button[type='button'] {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        button[type='button']:hover {
+            background-color: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        /* Make sure links don’t mess with styling */
+        a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 90%;
+                padding: 2rem;
+            }
+
+            form {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Delete Confirmation</h1>
+        <p>{{ students.name }}, are you sure you want to delete this student’s details?</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Yes, Delete</button>
+            <a href="{% url 'std_list' %}">
+                <button type="button">Cancel</button>
+            </a>
+        </form>
+    </div>
+</body>
+</html>
